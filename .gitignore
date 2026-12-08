@@ -65,3 +65,5 @@ config.json
 config.json.bak
 config.corrupt-*.json
 *.exe
+.claude
+openspec/
