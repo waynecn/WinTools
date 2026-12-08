@@ -3,7 +3,6 @@
 #include <QColor>
 #include <QFileIconProvider>
 #include <QFileInfo>
-#include <QFont>
 #include <QPainter>
 #include <QPixmap>
 
@@ -76,20 +75,11 @@ QIcon IconFactory::forItem(const Item &item, const PathResolver &resolver)
 
 QIcon IconFactory::applicationIcon()
 {
-    QPixmap pixmap(64, 64);
-    pixmap.fill(Qt::transparent);
-    QPainter painter(&pixmap);
-    painter.setRenderHint(QPainter::Antialiasing, true);
-    painter.setPen(Qt::NoPen);
-    painter.setBrush(QColor(46, 160, 92));
-    painter.drawRoundedRect(QRectF(2, 2, 60, 60), 14, 14);
-
-    QFont font = painter.font();
-    font.setBold(true);
-    font.setPixelSize(38);
-    painter.setFont(font);
-    painter.setPen(Qt::white);
-    painter.drawText(pixmap.rect(), Qt::AlignCenter, QStringLiteral("W"));
-    painter.end();
-    return QIcon(pixmap);
+    QIcon icon;
+    icon.addFile(QStringLiteral(":/resources/app_16.png"), QSize(16, 16));
+    icon.addFile(QStringLiteral(":/resources/app_24.png"), QSize(24, 24));
+    icon.addFile(QStringLiteral(":/resources/app_32.png"), QSize(32, 32));
+    icon.addFile(QStringLiteral(":/resources/app_48.png"), QSize(48, 48));
+    icon.addFile(QStringLiteral(":/resources/app_256.png"), QSize(256, 256));
+    return icon;
 }

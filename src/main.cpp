@@ -10,8 +10,16 @@
 #include <QMessageBox>
 #include <QTimer>
 
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#include <shobjidl.h>
+
 int main(int argc, char *argv[])
 {
+    // 必须在创建任何窗口之前设置，保证任务栏固定按钮与运行窗口使用同一应用身份。
+    SetCurrentProcessExplicitAppUserModelID(L"WinTools.Launcher");
+
     QApplication app(argc, argv);
     QApplication::setOrganizationName(QStringLiteral("WinTools"));
     QApplication::setApplicationName(QStringLiteral("WinTools"));

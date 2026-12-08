@@ -69,4 +69,6 @@ HEADERS += \
 
 RESOURCES += src/resources/resources.qrc
 
+RC_FILE = src/resources/app.rc
+
 win32: LIBS += -lshell32 -luserenv -ladvapi32

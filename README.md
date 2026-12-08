@@ -51,6 +51,20 @@ mingw32-make -j8
 ./release/tst_wintools.exe -o results.txt,txt
 ```
 
+## 应用图标
+
+- exe 图标通过 `src/resources/app.rc`（`RC_FILE`）在构建时由 `windres` 嵌入；运行时窗口/托盘图标从 qrc 中的同款 PNG 加载。
+- `AppUserModelID` 固定为 `WinTools.Launcher`，用于任务栏固定按钮与运行窗口的身份统一；不要随意修改。
+- 图标资产由脚本生成（仅开发时需要 Pillow）：
+
+```bash
+python tools/generate_icon.py
+```
+
+生成 `src/resources/app.ico`（16–256 共 9 个尺寸）与 `app_16/24/32/48/256.png`；生成结果需提交。正常构建不依赖 Python。
+
+- 如果之前固定过任务栏或创建过桌面快捷方式，替换 exe 后可能仍显示旧图标：取消固定/删除旧快捷方式后重新创建；必要时重启资源管理器。
+
 ## 部署
 
 ```bash
